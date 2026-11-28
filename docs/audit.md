@@ -67,6 +67,10 @@ i v CI. Smoke, přístupnost a chybové stavy dohromady: 132 testů ve třech en
 | WebKit   | API i adaptér        | cesta s modelem (Safari 26 má WebGPU zapnuté)                                        |
 | Firefox  | API bez adaptéru     | „Prohlížeč WebGPU zná, ale nenašel použitelnou grafickou kartu“ a shrnutí z pravidel |
 
+Lokálně na macOS potřebuje WebKit odemčenou obrazovku. Se zamčenou obrazovkou klik v testech
+neprojde („`<html>` intercepts pointer events“) a testy vyprší (2026-11-28: celý běh zelený, po
+zamčení 26 pádů jen ve WebKitu). V CI na Linuxu se to netýká.
+
 Testy lokálního trenéra WebGPU skrývají (nebo vrací adaptér `null`), aby byl výsledek deterministický.
 Skutečné stažení a běh modelu se v CI netestuje.
 
