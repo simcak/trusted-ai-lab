@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { expect, hideWebGpu, modules, test } from './fixtures.ts';
-import type { Page } from '@playwright/test';
+import { test as baseTest, type Page } from '@playwright/test';
+import { expect, hideWebGpu, modules, reportCspViolations, test } from './fixtures.ts';
 
 test('landing shows the project gallery', async ({ page }) => {
   await page.goto('./');
@@ -414,3 +414,39 @@ test('local coach reads an uploaded GPX without any request and never loads the 
   expect(requests.slice(before)).toEqual([]);
   expect(requests.filter((p) => /llm\.worker|web-llm/.test(p))).toEqual([]);
 });
+
+// Provokes a violation on purpose, so it runs without the console-error guard.
+baseTest(
+  'the built page carries a Content-Security-Policy that blocks unknown hosts',
+  async ({ page }) => {
+    await page.addInitScript(reportCspViolations);
+    const violations: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.text().startsWith('CSP violation')) violations.push(msg.text());
+    });
+    await page.goto('./');
+    const policy = await page
+      .locator('meta[http-equiv="Content-Security-Policy"]')
+      .getAttribute('content');
+    expect(policy).toContain("default-src 'self'");
+    expect(policy).toMatch(/script-src 'self' 'sha256-[A-Za-z0-9+/=]+' 'wasm-unsafe-eval' blob:;/);
+    expect(policy).toContain(
+      "connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/ https://api.anthropic.com",
+    );
+    // The inline theme script runs under the policy (allowed by its hash).
+    await expect(page.locator('html')).toHaveAttribute('data-theme', /^(light|dark)$/);
+    expect(violations).toEqual([]);
+
+    // A request to any other host is blocked by the browser itself, not by the site's code.
+    const blocked = await page.evaluate(() =>
+      fetch('https://example.com/').then(
+        () => false,
+        () => true,
+      ),
+    );
+    expect(blocked).toBe(true);
+    await expect
+      .poll(() => violations)
+      .toEqual(['CSP violation: connect-src https://example.com/']);
+  },
+);

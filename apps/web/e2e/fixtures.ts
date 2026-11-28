@@ -2,10 +2,17 @@ import { test as base, expect } from '@playwright/test';
 
 export { expect };
 
-/** Fails any test that logs a console error or throws an uncaught exception. */
+/** Reports Content-Security-Policy violations as console errors (the same in every engine). */
+export const reportCspViolations = () =>
+  document.addEventListener('securitypolicyviolation', (e) =>
+    console.error(`CSP violation: ${e.effectiveDirective} ${e.blockedURI}`),
+  );
+
+/** Fails any test that logs a console error, breaks the CSP or throws an uncaught exception. */
 export const test = base.extend<{ consoleErrors: string[] }>({
   consoleErrors: [
     async ({ page }, use) => {
+      await page.addInitScript(reportCspViolations);
       const errors: string[] = [];
       page.on('console', (msg) => {
         if (msg.type() === 'error') errors.push(msg.text());

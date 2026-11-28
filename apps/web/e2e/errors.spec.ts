@@ -1,16 +1,20 @@
 import { test as base, expect } from '@playwright/test';
-import { hideWebGpu } from './fixtures.ts';
+import { hideWebGpu, reportCspViolations } from './fixtures.ts';
 
 /**
  * Error and empty states: what a visitor sees when something fails. These tests provoke errors on
- * purpose, so they do not use the console-error guard; an uncaught exception still fails them
- * (that would be a crash, not a handled error).
+ * purpose, so they do not use the console-error guard; an uncaught exception or a CSP violation
+ * still fails them (that would be a crash or a policy gap, not a handled error).
  */
 const test = base.extend<{ uncaught: string[] }>({
   uncaught: [
     async ({ page }, use) => {
+      await page.addInitScript(reportCspViolations);
       const errors: string[] = [];
       page.on('pageerror', (err) => errors.push(err.message));
+      page.on('console', (msg) => {
+        if (msg.text().startsWith('CSP violation')) errors.push(msg.text());
+      });
       await use(errors);
       expect(errors, 'uncaught exceptions').toEqual([]);
     },
