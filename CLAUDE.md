@@ -372,3 +372,14 @@ udělal jinak"** 9) disclaimer, licence.
 - **Agent:** volba scénáře nebo přepnutí pojistek běh rovnou spustí. Scénář otevřený odkazem začíná bez běhu. Běh se kreslí jako sekvenční diagram (člověk, model, pravidla, nástroje). Řádky skládá `stage/beats.ts` jen ze strukturovaných polí trace (pravidlo, rozhodnutí, název nástroje, počty), nikdy z textu modelu. Do modelu nejde nic z `cs.ts` a nahrávky platí dál (`pnpm evals:check`).
 - **Lokálně:** čtyři panely (trasa s mlhou přes start a cíl, čísla, co uvidí AI, AI trenér) a kontrolka „Odesláno po výběru souboru“ vždy na očích. Ukázka se po otevření stránky sama nevybírá, protože výběr zahajuje fázi měření sítě „po výběru souboru“. Logika výpočtů, privacy zone a monitor sítě se nezměnily.
 
+
+### 2026-11-28 — fáze 5
+
+- **E2E ve třech enginech** (rozhodl autor): Playwright pouští všechny testy v Chromiu, Firefoxu a WebKitu, lokálně i v CI. Sdílené fixture (hlídání chyb v konzoli a porušení CSP, `hideWebGpu`) jsou v `e2e/fixtures.ts`. Safari prochází odkazy jen přes Option+Tab a test skip linku to respektuje.
+- **Přístupnost hlídá axe-core** (`@axe-core/playwright`, MPL-2.0 jen jako dev závislost, výjimka schválená autorem, viz THIRD_PARTY.md) na všech routách v obou tématech i v otevřených stavech. Šest ARIA pravidel shazuje Playwrightový Firefox, proto jsou vypnutá jen tam (OQ-34). Pravidlo pro názvy: přístupný název tlačítka začíná viditelným textem (WCAG 2.5.3). Změna stránky odroluje nahoru a dá fokus na `<main>`. Dialog po zavření vrací fokus na místo, kde se objeví výsledek.
+- **CSP jako `<meta>` v buildu** (`apps/web/csp.ts`, rozhodl autor): skripty jen z webu a inline skript tématu podle hashe, `connect-src` jen vlastní web, HF, cesta ke knihovnám MLC a Claude API. Každý e2e test selže na porušení CSP. zod běží bez `eval` (`zod-config.ts`) a importuje se jako první ve stránkách modulů, ne v `main.tsx`, aby zod nebyl v úvodním bundlu. `blob:` ve `script-src` kvůli transformers.js (OQ-35). Na worker WebLLM se meta CSP nevztahuje (OQ-33).
+- **OQ-22 odloženo** (rozhodl autor): korpus PII, heuristika ani nahrávky se nemění. **OQ-03 se nedělá**: prefetch by na `#/local` spadl do fáze „po výběru souboru“.
+- **Čísla v README generuje `scripts/readme-results.ts`** z `evals/pii/results.json`, z přehrání nahrávek a z pravidel Rozcestníku. Kontrolu `--check` spouští `pnpm evals:check`. README vyká jako web.
+- **C4 jako Mermaid `flowchart`** v notaci C4, ne `C4Context`. Všechny diagramy prošly parserem Mermaid 11.17.2 v přísném režimu.
+- **Dokumentace:** ADR 001–010 (krátký MADR, data podle této sekce), threat model podle OWASP Top 10 for LLM 2026, `production.md` s názvy Azure ověřenými na Microsoft Learn 2026-11-28 (Azure Language PII podporuje češtinu) a `audit.md` s ručním checklistem pro Safari a Firefox (OQ-32).
+- **Pole Ochrany dat má limit 10 000 znaků** (designová volba: vykreslení stovek nálezů, ne rychlost detekce). Chyba NER na konkrétním textu se nově zobrazí.
