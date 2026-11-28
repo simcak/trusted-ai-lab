@@ -45,7 +45,12 @@ export default function PiiPage() {
     }
   };
 
-  const ner = { state: nerState, enabled: nerEnabled, analysing: analysed.pluginPending };
+  const ner = {
+    state: nerState,
+    enabled: nerEnabled,
+    analysing: analysed.pluginPending,
+    failed: analysed.pluginError,
+  };
   const nerHandlers = { onNerLoad: () => void loadNer(), onNerToggle: setNerEnabled };
 
   return (

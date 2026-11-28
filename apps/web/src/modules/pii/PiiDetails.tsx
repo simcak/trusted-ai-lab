@@ -13,7 +13,7 @@ import styles from './pii.module.css';
 interface Props {
   findings: readonly Finding[];
   flow: Flow;
-  ner: { state: NerState; enabled: boolean; analysing: boolean };
+  ner: { state: NerState; enabled: boolean; analysing: boolean; failed: boolean };
   onNerLoad: () => void;
   onNerToggle: (enabled: boolean) => void;
 }
@@ -105,6 +105,7 @@ export function PiiDetails({ findings, flow, ner, onNerLoad, onNerToggle }: Prop
           state={ner.state}
           enabled={ner.enabled}
           analysing={ner.analysing}
+          failed={ner.failed}
           onLoad={onNerLoad}
           onToggle={onNerToggle}
         />

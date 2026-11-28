@@ -15,11 +15,13 @@ interface Props {
   state: NerState;
   enabled: boolean;
   analysing: boolean;
+  /** The model failed on the current text: findings come from the rules alone. */
+  failed: boolean;
   onLoad: () => void;
   onToggle: (enabled: boolean) => void;
 }
 
-export function NerPanel({ state, enabled, analysing, onLoad, onToggle }: Props) {
+export function NerPanel({ state, enabled, analysing, failed, onLoad, onToggle }: Props) {
   const t = cs.pii.ner;
   return (
     <div className={machine.section}>
@@ -65,6 +67,7 @@ export function NerPanel({ state, enabled, analysing, onLoad, onToggle }: Props)
             {t.use}
           </label>
           {enabled && analysing && <p className={machine.small}>{t.analysing}</p>}
+          {enabled && failed && <p className={machine.small}>{t.failed}</p>}
         </div>
       )}
 

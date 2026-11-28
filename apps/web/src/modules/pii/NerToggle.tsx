@@ -11,12 +11,14 @@ interface Props {
   state: NerState;
   enabled: boolean;
   analysing: boolean;
+  /** The model failed on the current text: findings come from the rules alone. */
+  failed: boolean;
   onLoad: () => void;
   onToggle: (enabled: boolean) => void;
 }
 
 /** The optional name model in one line: load it (size shown), then switch it on and off. */
-export function NerToggle({ state, enabled, analysing, onLoad, onToggle }: Props) {
+export function NerToggle({ state, enabled, analysing, failed, onLoad, onToggle }: Props) {
   const t = cs.pii.ner;
   return (
     <div className={styles.ner}>
@@ -41,6 +43,11 @@ export function NerToggle({ state, enabled, analysing, onLoad, onToggle }: Props
           />
           {t.toggleOn}
           {enabled && analysing && <span className={machine.small}>{t.analysing}</span>}
+          {enabled && failed && (
+            <span role="alert" className={styles.error}>
+              {t.failed}
+            </span>
+          )}
         </label>
       )}
       {state.status === 'error' && (

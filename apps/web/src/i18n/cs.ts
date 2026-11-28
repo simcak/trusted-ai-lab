@@ -823,6 +823,7 @@ export const cs = {
       edit: 'Upravit',
       done: 'Hotovo',
       textareaLabel: 'Text ke kontrole',
+      limit: (max: string) => `Nejvýš ${max} znaků. Delší text zkraťte.`,
       typeCount: (n: number, type: string) => `${n}× ${type}`,
       why: (type: string) => `${type}: proč?`,
       reasons: 'Proč',
@@ -879,6 +880,7 @@ export const cs = {
       use: 'Použít NER pro jména',
       analysing: 'NER analyzuje text…',
       error: 'Model se nepodařilo načíst. Detekce dál běží jen s pravidly.',
+      failed: 'Model na jména tento text nezpracoval. Nálezy jsou jen z pravidel.',
       attribution:
         'Model small-e-czech-finetuned-ner-wikiann (autor richielo, licence CC BY 4.0) vychází z modelu Seznam/small-e-czech (CC BY 4.0), převod do ONNX onnx-community. Trénovaný na datech WikiAnn z Wikipedie, ne na komunikaci klientů.',
       revision: (rev: string) => `Revize modelu: ${rev}`,

@@ -22,7 +22,9 @@ export function usePiiFindings(text: string, plugin: AsyncDetector | undefined) 
     const timer = setTimeout(() => {
       plugin(deferredText).then(
         (findings) => {
-          if (!cancelled) setPluginResult({ text: deferredText, findings });
+          if (cancelled) return;
+          setPluginResult({ text: deferredText, findings });
+          setPluginError(false);
         },
         () => {
           if (!cancelled) setPluginError(true);
