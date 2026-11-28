@@ -1,29 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { test as base, expect, type Page } from '@playwright/test';
-
-/** Fails any test that logs a console error or throws an uncaught exception. */
-const test = base.extend<{ consoleErrors: string[] }>({
-  consoleErrors: [
-    async ({ page }, use) => {
-      const errors: string[] = [];
-      page.on('console', (msg) => {
-        if (msg.type() === 'error') errors.push(msg.text());
-      });
-      page.on('pageerror', (err) => errors.push(err.message));
-      await use(errors);
-      expect(errors, 'console errors').toEqual([]);
-    },
-    { auto: true },
-  ],
-});
-
-const modules = [
-  { hash: '#/intake', title: 'Rozcestník', question: 'Má to vůbec být AI?' },
-  { hash: '#/pii', title: 'Ochrana dat', question: 'Co nesmí odejít do modelu?' },
-  { hash: '#/agent', title: 'Agent pod kontrolou', question: 'Jak AI bezpečně jedná?' },
-  { hash: '#/local', title: 'Lokálně', question: 'Co když data nesmí opustit zařízení?' },
-];
+import { expect, hideWebGpu, modules, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
 
 test('landing shows the project gallery', async ({ page }) => {
   await page.goto('./');
@@ -388,10 +366,6 @@ test('BYOK sends the browser-access header only after the click and keeps the ke
   expect(stored.href).not.toContain('test-key');
   await expect(page.getByTestId('trace-panel')).not.toContainText('test-key');
 });
-
-/** Headless Chromium may or may not expose WebGPU; hiding it makes the fallback deterministic. */
-const hideWebGpu = () =>
-  Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined, configurable: true });
 
 test('local coach analyses the sample week in the browser and sends nothing after the choice', async ({
   page,
