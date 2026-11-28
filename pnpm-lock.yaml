@@ -197,6 +197,9 @@ importers:
       '@trusted-ai-lab/agent-runtime':
         specifier: workspace:*
         version: link:packages/agent-runtime
+      '@trusted-ai-lab/intake-rules':
+        specifier: workspace:*
+        version: link:packages/intake-rules
       '@trusted-ai-lab/llm-core':
         specifier: workspace:*
         version: link:packages/llm-core
