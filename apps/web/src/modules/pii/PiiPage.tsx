@@ -1,3 +1,5 @@
+// First: zod without eval before anything here parses (see zod-config.ts).
+import '../../zod-config.ts';
 import { createNerDetector, type AsyncDetector, type Mode } from '@trusted-ai-lab/pii-cz';
 import { useMemo, useState } from 'react';
 import { ProjectShell } from '../../components/ProjectShell/ProjectShell.tsx';

@@ -1,3 +1,5 @@
+// First: zod without eval before anything here parses (see zod-config.ts).
+import '../../zod-config.ts';
 import {
   SCENARIOS,
   SCENARIO_IDS,
