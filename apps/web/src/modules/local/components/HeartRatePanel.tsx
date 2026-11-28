@@ -50,7 +50,7 @@ export function HeartRateSettings({ form, onForm, isSample }: Props) {
   return (
     <InfoTip
       bare
-      label={m.settingsTitle}
+      label={m.settingsLabel}
       title={m.settingsTitle}
       text={`⚙ ${m.settings}`}
       role="dialog"

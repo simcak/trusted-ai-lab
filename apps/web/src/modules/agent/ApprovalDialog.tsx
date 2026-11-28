@@ -7,9 +7,18 @@ import type { PendingApproval } from './useAgentRun.ts';
  * Human in the loop. In replay it shows the decision made while recording and continues on click;
  * in a live (BYOK) run the visitor decides.
  */
-export function ApprovalDialog({ pending }: { pending: PendingApproval }) {
+export function ApprovalDialog({
+  pending,
+  returnFocusTo,
+}: {
+  pending: PendingApproval;
+  /** Id of the element that gets focus after the dialog closes. */
+  returnFocusTo: string;
+}) {
   const t = cs.agent.approval;
   const ref = useRef<HTMLDialogElement>(null);
+
+  const primaryRef = useRef<HTMLButtonElement>(null);
   const { request, recorded, resolve } = pending;
 
   useEffect(() => {
@@ -18,14 +27,25 @@ export function ApprovalDialog({ pending }: { pending: PendingApproval }) {
     // jsdom has no showModal(); the `open` attribute keeps the dialog usable there.
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
+    // React's autoFocus runs before showModal() and is lost; focus the safe choice explicitly.
+    primaryRef.current?.focus();
   }, []);
 
-  const decide = (decision: 'approved' | 'rejected') => {
+  /**
+   * close() would give focus back to the element focused before the dialog, but the „Spustit“
+   * button is gone by then and browsers differ in what happens next (often <body>, so Tab would
+   * restart at the top). Focus goes to the conversation, where the answer arrives.
+   */
+  const close = () => {
     ref.current?.close?.();
+    document.getElementById(returnFocusTo)?.focus({ preventScroll: true });
+  };
+  const decide = (decision: 'approved' | 'rejected') => {
+    close();
     resolve({ decision, decidedBy: 'user' });
   };
   const continueRecorded = () => {
-    ref.current?.close?.();
+    close();
     if (recorded) resolve(recorded);
   };
 
@@ -54,7 +74,10 @@ export function ApprovalDialog({ pending }: { pending: PendingApproval }) {
           <dd>{request.draft.subject}</dd>
         </div>
       </dl>
-      <pre className={styles.draftBody}>{request.draft.body}</pre>
+      {/* Scrollable, so it must be reachable by keyboard (WCAG 2.1.1). */}
+      <pre className={styles.draftBody} tabIndex={0}>
+        {request.draft.body}
+      </pre>
 
       {recorded ? (
         <>
@@ -63,7 +86,7 @@ export function ApprovalDialog({ pending }: { pending: PendingApproval }) {
             {t.decidedBy[recorded.decidedBy]})
           </p>
           <div className={styles.actions}>
-            <button type="button" className="button" onClick={continueRecorded} autoFocus>
+            <button type="button" className="button" onClick={continueRecorded} ref={primaryRef}>
               {t.continue}
             </button>
           </div>
@@ -77,7 +100,7 @@ export function ApprovalDialog({ pending }: { pending: PendingApproval }) {
             type="button"
             className="button button--secondary"
             onClick={() => decide('rejected')}
-            autoFocus
+            ref={primaryRef}
           >
             {t.reject}
           </button>

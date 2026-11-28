@@ -116,8 +116,7 @@ export function IntakeChat(props: Props) {
                         aria-label={t.change(short, value)}
                         onClick={() => props.onReopen(field)}
                       >
-                        <span className={styles.factField}>{short}</span>
-                        {value}
+                        <span className={styles.factField}>{short}</span> {value}
                       </button>
                     </li>
                   );

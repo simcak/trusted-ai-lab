@@ -71,6 +71,9 @@
   height: 3rem;
   background: var(--px-ink-1);
   box-shadow: 0 0 0 var(--px) var(--px-steel-3);
+  padding: 0;
+  border: 0;
+  cursor: pointer;
   opacity: 0;
   transition: opacity 120ms steps(2);
 }
@@ -80,7 +83,7 @@
 }
 
 .stage:hover .playState,
-.stage:focus-visible .playState,
+.playState:focus-visible,
 .hero[data-paused] .playState {
   opacity: 1;
 }

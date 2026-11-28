@@ -389,11 +389,15 @@ button.rungBody:hover {
   color: var(--color-text-muted);
 }
 
+/* Dimmed rungs: the icon fades, the name stays readable (muted colour, not opacity: WCAG 1.4.3). */
 .rung[data-state='excluded'] .rungIcon,
-.rung[data-state='excluded'] .rungName,
-.rung[data-state='needless'] .rungIcon,
-.rung[data-state='needless'] .rungName {
+.rung[data-state='needless'] .rungIcon {
   opacity: 0.45;
+}
+
+.rung[data-state='excluded'] .rungName,
+.rung[data-state='needless'] .rungName {
+  color: var(--color-text-muted);
 }
 
 .rung[data-state='excluded'] .rungName {
@@ -460,9 +464,12 @@ button.rungBody:hover {
   --edge: var(--px-ember-1);
 }
 
-.rung[data-state='blocked'] .rungIcon,
-.rung[data-state='blocked'] .rungName {
+.rung[data-state='blocked'] .rungIcon {
   opacity: 0.4;
+}
+
+.rung[data-state='blocked'] .rungName {
+  color: var(--color-text-muted);
 }
 
 @keyframes stamp {

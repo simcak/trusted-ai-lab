@@ -61,7 +61,7 @@ function RungContent({ rung }: { rung: Rung }) {
       <span className={styles.rungIcon} aria-hidden="true">
         <Sprite sprite={PATTERN_ICON[rung.pattern]} scale={2} />
       </span>
-      <span className={styles.rungName}>{name}</span>
+      <span className={styles.rungName}>{name}</span>{' '}
       <span className={styles.rungState}>{t.states[rung.state]}</span>
     </>
   );
@@ -70,7 +70,7 @@ function RungContent({ rung }: { rung: Rung }) {
     <InfoTip
       bare
       className={styles.rungBody}
-      label={t.why(name)}
+      label={t.why(name, t.states[rung.state])}
       title={cs.intake.patterns[rung.pattern].label}
       text={inner}
     >

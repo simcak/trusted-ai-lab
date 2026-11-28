@@ -18,7 +18,7 @@ import { FUNDS } from './funds.ts';
 import { GuardSwitch } from './GuardSwitch.tsx';
 import { Provenance } from './Provenance.tsx';
 import { getRecording } from './recordings.ts';
-import { RunChat } from './RunChat.tsx';
+import { CHAT_ID, RunChat } from './RunChat.tsx';
 import { runSetup, toBeats } from './stage/beats.ts';
 import { RunLane } from './stage/RunLane.tsx';
 import { useAgentRun } from './useAgentRun.ts';
@@ -158,7 +158,13 @@ export default function AgentPage() {
         <ByokPanel running={running} start={start} />
       </section>
 
-      {pending && <ApprovalDialog key={pending.request.toolCallId} pending={pending} />}
+      {pending && (
+        <ApprovalDialog
+          key={pending.request.toolCallId}
+          pending={pending}
+          returnFocusTo={CHAT_ID}
+        />
+      )}
     </ProjectShell>
   );
 }

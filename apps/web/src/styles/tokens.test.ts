@@ -53,6 +53,15 @@ describe.each([
     }
   });
 
+  it('the focus ring is visible on every background (≥ 3:1, WCAG 2.4.13 / 1.4.11)', () => {
+    for (const bg of ['color-bg', 'color-surface', 'color-surface-muted']) {
+      expect(
+        contrast(colours.get('color-focus')!, colours.get(bg)!),
+        `focus on ${bg}`,
+      ).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('pixel frames are visible against the page (≥ 3:1, non-text)', () => {
     expect(contrast(colours.get('color-frame')!, colours.get('color-bg')!)).toBeGreaterThanOrEqual(
       3,

@@ -620,7 +620,7 @@ export const cs = {
       understood: 'Rozumím. Takhle to vidím:',
       askIntro: 'Zeptám se na pár věcí. Stačí klikat.',
       factsLabel: 'Co o nápadu víme',
-      change: (field: string, value: string) => `Změnit: ${field}, teď ${value}`,
+      change: (field: string, value: string) => `${field} ${value}: změnit`,
       reopen: 'Vyberte jinou odpověď.',
       verdict: 'Doporučuji:',
       rules: (fired: number, total: number) => `Platí ${fired} z ${total} pravidel.`,
@@ -666,7 +666,7 @@ export const cs = {
         needless: 'zbytečně složité',
         blocked: 'zakázáno',
       },
-      why: (pattern: string) => `${pattern}: proč ne?`,
+      why: (pattern: string, state: string) => `${pattern} ${state}: proč ne?`,
       human: 'Rozhodne člověk',
     },
 
@@ -1179,6 +1179,8 @@ export const cs = {
       ledTip: 'Jak to víme',
       droppedTip: 'Co jsme ze souboru zahodili',
       settings: 'Tep',
+      /** Starts with the visible button text (WCAG 2.5.3). */
+      settingsLabel: 'Tep: vaše hodnoty',
       settingsTitle: 'Vaše hodnoty tepu',
       metricTip: (label: string) => `${label}: co to je?`,
       showMessage: 'Ukázat přesnou zprávu',

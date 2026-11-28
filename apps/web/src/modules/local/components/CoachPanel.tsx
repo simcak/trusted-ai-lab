@@ -116,7 +116,14 @@ export function CoachPanel({ coach, input, template }: Props) {
       )}
 
       {(answer.status === 'writing' || answer.status === 'done') && (
-        <div className={styles.answer} aria-live="polite" data-testid="coach-answer">
+        // aria-busy while tokens stream in: screen readers announce the finished answer once,
+        // not every token.
+        <div
+          className={styles.answer}
+          aria-live="polite"
+          aria-busy={answer.status === 'writing'}
+          data-testid="coach-answer"
+        >
           <span className={styles.groupLabel}>{t.answerLabel}</span>
           {answer.question && <p className={styles.small}>{t.questionLabel(answer.question)}</p>}
           {answer.redactions > 0 && <p className={styles.small}>{t.redacted(answer.redactions)}</p>}
