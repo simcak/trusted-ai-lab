@@ -96,3 +96,21 @@ test('NER that cannot be downloaded leaves the rules running', async ({ page }) 
   await expect(page.getByRole('alert')).toContainText('Model se nepodařilo načíst');
   await expect(found).toHaveText(before!);
 });
+
+test('local coach: WebGPU without a usable graphics adapter (Firefox today) explains why and keeps the rule summary', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, 'gpu', {
+      get: () => ({ requestAdapter: () => Promise.resolve(null) }),
+      configurable: true,
+    }),
+  );
+  await page.goto('./#/local');
+  await expect(page.getByTestId('webgpu-unsupported')).toContainText(
+    'nenašel použitelnou grafickou kartu',
+  );
+  await page.getByRole('button', { name: /Celý týden/ }).click();
+  await expect(page.getByTestId('coach-template')).toContainText('Za týden: 3 aktivity');
+  await expect(page.getByRole('button', { name: /Stáhnout a spustit/ })).toHaveCount(0);
+});
