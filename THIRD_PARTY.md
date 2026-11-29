@@ -1,7 +1,7 @@
 # Závislosti třetích stran
 
 Před přidáním závislosti se ověřuje licence (povolené MIT / Apache-2.0 / BSD) a aktivní údržba.
-Licence ověřena z metadat npm registru; „Vydáno" = datum vydání použité verze. Stav k 2026-11-25.
+Licence ověřena z metadat npm registru; „Vydáno" = datum vydání použité verze. Stav k 2026-11-28.
 
 Instalace navíc hlídá `minimumReleaseAge` (3 dny) v `pnpm-workspace.yaml`. Verze mladší než 3 dny
 se neinstalují, protože kompromitované releasy bývají odhaleny a staženy obvykle během pár dní.
@@ -103,28 +103,36 @@ datem stažení (2026-11-23).
 
 ## Vývoj a testy
 
-| Balíček                            | Verze   | Licence    | Vydáno     | Účel                                       |
-| ---------------------------------- | ------- | ---------- | ---------- | ------------------------------------------ |
-| `typescript`                       | 6.0.3   | Apache-2.0 | 2026-04-16 | Typová kontrola (TS 7 viz OQ-01)           |
-| `vite`                             | 8.3.8   | MIT        | 2026-11-11 | Build a dev server                         |
-| `@vitejs/plugin-react`             | 6.3.0   | MIT        | 2026-11-09 | JSX a Fast Refresh                         |
-| `vitest`                           | 5.1.1   | MIT        | 2026-11-18 | Unit testy                                 |
-| `jsdom`                            | 31.0.1  | MIT        | 2026-11-13 | DOM pro unit testy komponent               |
-| `@testing-library/react`           | 16.3.3  | MIT        | 2026-08-27 | Testy komponent                            |
-| `@testing-library/dom`             | 10.4.2  | MIT        | 2026-09-13 | Peer závislost Testing Library             |
-| `@playwright/test`                 | 1.65.1  | Apache-2.0 | 2026-11-13 | Smoke testy v prohlížeči                   |
-| `eslint`                           | 10.15.0 | MIT        | 2026-11-13 | Lint                                       |
-| `@eslint/js`                       | 10.0.1  | MIT        | 2026-02-06 | Základní pravidla ESLint                   |
-| `typescript-eslint`                | 8.73.0  | MIT        | 2026-11-16 | Type-aware lint (8.74.0 mladší než 3 dny)  |
-| `eslint-plugin-react-hooks`        | 7.1.1   | MIT        | 2026-04-17 | Pravidla hooků                             |
-| `eslint-plugin-react-refresh`      | 0.5.8   | MIT        | 2026-11-15 | Kontrola exportů pro Fast Refresh          |
-| `eslint-config-prettier`           | 10.1.8  | MIT        | 2025-07-18 | Vypnutí stylových pravidel kvůli Prettieru |
-| `globals`                          | 17.14.0 | MIT        | 2026-11-01 | Definice globálních proměnných pro ESLint  |
-| `prettier`                         | 3.10.1  | MIT        | 2026-11-12 | Formátování                                |
-| `@types/react`, `@types/react-dom` | 19.3.0  | MIT        | 2026-09-09 | Typy                                       |
-| `@types/node`                      | 26.6.6  | MIT        | 2026-10-28 | Typy pro Node 24                           |
-| `fit-file-parser`                  | 6.2.10  | MIT        | 2026-11-17 | `FitEncoder` v generátoru ukázek (FIT)     |
-| `@faker-js/faker`                  | 10.6.0  | MIT        | 2026-08-14 | Generátor syntetického korpusu PII (cs_CZ) |
+| Balíček                            | Verze   | Licence     | Vydáno     | Účel                                       |
+| ---------------------------------- | ------- | ----------- | ---------- | ------------------------------------------ |
+| `typescript`                       | 6.0.3   | Apache-2.0  | 2026-04-16 | Typová kontrola (TS 7 viz OQ-01)           |
+| `vite`                             | 8.3.8   | MIT         | 2026-11-11 | Build a dev server                         |
+| `@vitejs/plugin-react`             | 6.3.0   | MIT         | 2026-11-09 | JSX a Fast Refresh                         |
+| `vitest`                           | 5.1.1   | MIT         | 2026-11-18 | Unit testy                                 |
+| `jsdom`                            | 31.0.1  | MIT         | 2026-11-13 | DOM pro unit testy komponent               |
+| `@testing-library/react`           | 16.3.3  | MIT         | 2026-08-27 | Testy komponent                            |
+| `@testing-library/dom`             | 10.4.2  | MIT         | 2026-09-13 | Peer závislost Testing Library             |
+| `@playwright/test`                 | 1.65.1  | Apache-2.0  | 2026-11-13 | E2E v Chromiu, Firefoxu a WebKitu          |
+| `@axe-core/playwright`             | 4.14.1  | **MPL-2.0** | 2026-11-24 | Kontrola přístupnosti (WCAG) v e2e         |
+| `eslint`                           | 10.15.0 | MIT         | 2026-11-13 | Lint                                       |
+| `@eslint/js`                       | 10.0.1  | MIT         | 2026-02-06 | Základní pravidla ESLint                   |
+| `typescript-eslint`                | 8.73.0  | MIT         | 2026-11-16 | Type-aware lint (8.74.0 mladší než 3 dny)  |
+| `eslint-plugin-react-hooks`        | 7.1.1   | MIT         | 2026-04-17 | Pravidla hooků                             |
+| `eslint-plugin-react-refresh`      | 0.5.8   | MIT         | 2026-11-15 | Kontrola exportů pro Fast Refresh          |
+| `eslint-config-prettier`           | 10.1.8  | MIT         | 2025-07-18 | Vypnutí stylových pravidel kvůli Prettieru |
+| `globals`                          | 17.14.0 | MIT         | 2026-11-01 | Definice globálních proměnných pro ESLint  |
+| `prettier`                         | 3.10.1  | MIT         | 2026-11-12 | Formátování                                |
+| `@types/react`, `@types/react-dom` | 19.3.0  | MIT         | 2026-09-09 | Typy                                       |
+| `@types/node`                      | 26.6.6  | MIT         | 2026-10-28 | Typy pro Node 24                           |
+| `fit-file-parser`                  | 6.2.10  | MIT         | 2026-11-17 | `FitEncoder` v generátoru ukázek (FIT)     |
+| `@faker-js/faker`                  | 10.6.0  | MIT         | 2026-08-14 | Generátor syntetického korpusu PII (cs_CZ) |
+
+**axe-core** (`@axe-core/playwright` 4.14.1 a `axe-core` 4.14.1, autor Deque Systems) je pod
+Mozilla Public License 2.0, ne MIT/Apache/BSD. Výjimka je schválená autorem ve fázi 5 (2026-11-28):
+jde jen o vývojovou závislost pro e2e testy, do webu ani do `pii-cz` se nedostane a nic se z ní
+nedistribuuje. MPL-2.0 je copyleft na úrovni souborů, takže povinnosti by vznikly jen při úpravě
+a šíření jejích vlastních souborů. Prohlížeče Firefox a WebKit pro Playwright se stahují příkazem
+`playwright install` a nejsou součástí repa.
 
 ### Lokální NER eval (Node, jen `pnpm eval:pii:ner`)
 

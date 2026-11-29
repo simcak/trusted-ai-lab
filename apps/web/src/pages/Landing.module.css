@@ -21,10 +21,6 @@
   font-size: var(--text-3xl);
 }
 
-.projectsHeader h2:focus {
-  outline: none;
-}
-
 .projectsHeader p {
   margin: 0;
   color: var(--color-text-muted);

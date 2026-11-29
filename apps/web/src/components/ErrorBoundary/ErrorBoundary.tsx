@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.ts';
 import { cs } from '../../i18n/cs.ts';
 
 interface Props {
@@ -25,15 +26,20 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   override render() {
-    if (!this.state.hasError) return this.props.children;
-    return (
-      <div role="alert">
-        <h1>{cs.error.title}</h1>
-        <p>{cs.error.text}</p>
-        <button type="button" className="button" onClick={() => window.location.reload()}>
-          {cs.error.reload}
-        </button>
-      </div>
-    );
+    return this.state.hasError ? <ErrorPage /> : this.props.children;
   }
+}
+
+/** The tab title says it too: the page title would otherwise still name the page that failed. */
+function ErrorPage() {
+  useDocumentTitle(cs.error.title);
+  return (
+    <div role="alert">
+      <h1>{cs.error.title}</h1>
+      <p>{cs.error.text}</p>
+      <button type="button" className="button" onClick={() => window.location.reload()}>
+        {cs.error.reload}
+      </button>
+    </div>
+  );
 }

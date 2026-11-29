@@ -54,3 +54,10 @@ Web z nahrávky bere jen odpovědi modelu a rozhodnutí člověka. Loop, pravidl
 běží živě. Když se změní cokoli, co jde do modelu (prompt, popisy a schémata nástrojů, data fondů,
 texty pravidel, chování `pii-cz`), otisk přestane sedět a `--check` selže, dokud se dotčené scénáře
 nenahrají znovu.
+
+## Čísla v README
+
+Odrážky „Výsledky“ v [README](../README.md) píše skript
+[`scripts/readme-results.ts`](../scripts/readme-results.ts). Bere je z `pii/results.json`, z přehrání
+všech nahrávek agenta (živá smyčka, pravidla a `pii-cz`) a z pravidel Rozcestníku. `pnpm evals:check`
+selže, když README přestane odpovídat. Po změně evalů nebo nahrávek spusťte `pnpm readme:results`.

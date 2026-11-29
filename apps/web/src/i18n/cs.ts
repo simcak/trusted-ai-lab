@@ -620,7 +620,7 @@ export const cs = {
       understood: 'Rozumím. Takhle to vidím:',
       askIntro: 'Zeptám se na pár věcí. Stačí klikat.',
       factsLabel: 'Co o nápadu víme',
-      change: (field: string, value: string) => `Změnit: ${field}, teď ${value}`,
+      change: (field: string, value: string) => `${field} ${value}: změnit`,
       reopen: 'Vyberte jinou odpověď.',
       verdict: 'Doporučuji:',
       rules: (fired: number, total: number) => `Platí ${fired} z ${total} pravidel.`,
@@ -666,7 +666,7 @@ export const cs = {
         needless: 'zbytečně složité',
         blocked: 'zakázáno',
       },
-      why: (pattern: string) => `${pattern}: proč ne?`,
+      why: (pattern: string, state: string) => `${pattern} ${state}: proč ne?`,
       human: 'Rozhodne člověk',
     },
 
@@ -823,6 +823,7 @@ export const cs = {
       edit: 'Upravit',
       done: 'Hotovo',
       textareaLabel: 'Text ke kontrole',
+      limit: (max: string) => `Nejvýš ${max} znaků. Delší text zkraťte.`,
       typeCount: (n: number, type: string) => `${n}× ${type}`,
       why: (type: string) => `${type}: proč?`,
       reasons: 'Proč',
@@ -879,6 +880,7 @@ export const cs = {
       use: 'Použít NER pro jména',
       analysing: 'NER analyzuje text…',
       error: 'Model se nepodařilo načíst. Detekce dál běží jen s pravidly.',
+      failed: 'Model na jména tento text nezpracoval. Nálezy jsou jen z pravidel.',
       attribution:
         'Model small-e-czech-finetuned-ner-wikiann (autor richielo, licence CC BY 4.0) vychází z modelu Seznam/small-e-czech (CC BY 4.0), převod do ONNX onnx-community. Trénovaný na datech WikiAnn z Wikipedie, ne na komunikaci klientů.',
       revision: (rev: string) => `Revize modelu: ${rev}`,
@@ -1179,6 +1181,8 @@ export const cs = {
       ledTip: 'Jak to víme',
       droppedTip: 'Co jsme ze souboru zahodili',
       settings: 'Tep',
+      /** Starts with the visible button text (WCAG 2.5.3). */
+      settingsLabel: 'Tep: vaše hodnoty',
       settingsTitle: 'Vaše hodnoty tepu',
       metricTip: (label: string) => `${label}: co to je?`,
       showMessage: 'Ukázat přesnou zprávu',

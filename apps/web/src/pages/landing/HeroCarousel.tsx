@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useRef, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { cs } from '../../i18n/cs.ts';
 import { getModule } from '../../modules/registry.ts';
@@ -34,8 +34,9 @@ const BUILDERS = SCENES.map((scene) => (root: Element): SceneTimeline => {
 
 /**
  * Landing hero: four short pixel scenes, one per project, each played once before the next.
- * The scene is the pause control (click, Enter or Space; WCAG 2.2.2), which also stops the
- * rotation. Under it, one button per project switches the scene; the link opens the project
+ * A click anywhere on the scene pauses it (WCAG 2.2.2) and stops the rotation; the pause / play
+ * button in its corner is the same control for the keyboard and screen readers (a scene with
+ * visible place names cannot itself be a button named „Pozastavit animaci“, WCAG 2.5.3). Under it, one button per project switches the scene; the link opens the project
  * of the scene on screen. With reduced motion each scene is a still frame and nothing rotates.
  */
 export function HeroCarousel() {
@@ -59,9 +60,8 @@ export function HeroCarousel() {
     setIndex(i);
     if (status === 'paused') toggle();
   };
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
+  const onButton = (event: MouseEvent) => {
+    event.stopPropagation(); // the stage's own click handler would toggle a second time
     toggle();
   };
 
@@ -86,15 +86,8 @@ export function HeroCarousel() {
         </ul>
       </div>
 
-      <div
-        ref={stageRef}
-        className={styles.stage}
-        role="button"
-        tabIndex={0}
-        aria-label={playing ? t.pause : t.play}
-        onClick={toggle}
-        onKeyDown={onKeyDown}
-      >
+      {/* Mouse shortcut only; the button below is the accessible control. */}
+      <div ref={stageRef} className={styles.stage} onClick={toggle}>
         <div ref={worldRef} className={styles.world}>
           <div key={scene.id} className={styles.scene} data-scene={scene.id}>
             <World />
@@ -107,9 +100,14 @@ export function HeroCarousel() {
             </ul>
           </div>
         </div>
-        <span className={styles.playState} aria-hidden="true">
+        <button
+          type="button"
+          className={styles.playState}
+          aria-label={playing ? t.pause : t.play}
+          onClick={onButton}
+        >
           <Sprite sprite={playing ? pauseMark : playMark} scale={3} />
-        </span>
+        </button>
       </div>
 
       <div className={styles.dialog}>

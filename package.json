@@ -21,7 +21,8 @@
     "eval:pii": "node evals/pii/run.ts",
     "eval:pii:ner": "node evals/pii/run-ner.ts && node evals/pii/run.ts",
     "record:agent": "node scripts/record-agent.ts",
-    "evals:check": "node data/pii/generate.ts --check && node evals/pii/run.ts --check && node scripts/record-agent.ts --check && node data/activities/generate.ts --check",
+    "evals:check": "node data/pii/generate.ts --check && node evals/pii/run.ts --check && node scripts/record-agent.ts --check && node data/activities/generate.ts --check && node scripts/readme-results.ts --check",
+    "readme:results": "node scripts/readme-results.ts",
     "fetch:pii-reference-data": "node scripts/fetch-pii-reference-data.ts",
     "test:e2e": "pnpm --filter @trusted-ai-lab/web test:e2e",
     "check:size": "node scripts/check-bundle-size.ts"
@@ -31,6 +32,7 @@
     "@faker-js/faker": "10.6.0",
     "@huggingface/transformers": "4.3.2",
     "@trusted-ai-lab/agent-runtime": "workspace:*",
+    "@trusted-ai-lab/intake-rules": "workspace:*",
     "@trusted-ai-lab/llm-core": "workspace:*",
     "@trusted-ai-lab/pii-cz": "workspace:*",
     "@types/node": "26.6.6",

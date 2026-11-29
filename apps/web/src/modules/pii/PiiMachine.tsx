@@ -17,6 +17,12 @@ import { SegmentText } from './SegmentText.tsx';
 import machine from '../../components/Machine/machine.module.css';
 import styles from './pii.module.css';
 
+/**
+ * Design choice, not a measurement of a limit: detection takes ~3 ms for 10 000 characters
+ * (~220 findings), but every finding is drawn, so a pasted book would make the page sluggish.
+ */
+const MAX_TEXT_LENGTH = 10_000;
+
 interface Props {
   text: string;
   /** Text and findings that belong together (detection runs on a deferred copy of `text`). */
@@ -27,7 +33,7 @@ interface Props {
   editing: boolean;
   /** Changes when the machine should play its animation again (new sample, mode, edit done). */
   runKey: number;
-  ner: { state: NerState; enabled: boolean; analysing: boolean };
+  ner: { state: NerState; enabled: boolean; analysing: boolean; failed: boolean };
   onText: (text: string) => void;
   onSample: (id: SampleId) => void;
   onMode: (mode: Mode) => void;
@@ -153,11 +159,17 @@ export function PiiMachine(props: Props) {
                   className={styles.textarea}
                   value={props.text}
                   rows={10}
+                  maxLength={MAX_TEXT_LENGTH}
                   spellCheck={false}
                   // Opened on request, so focusing it saves a click.
                   autoFocus
                   onChange={(e) => props.onText(e.currentTarget.value)}
                 />
+                {props.text.length >= MAX_TEXT_LENGTH && (
+                  <p role="status" className={machine.small}>
+                    {t.limit(MAX_TEXT_LENGTH.toLocaleString('cs-CZ'))}
+                  </p>
+                )}
               </>
             ) : (
               <>
@@ -175,6 +187,7 @@ export function PiiMachine(props: Props) {
               state={ner.state}
               enabled={ner.enabled}
               analysing={ner.analysing}
+              failed={ner.failed}
               onLoad={props.onNerLoad}
               onToggle={props.onNerToggle}
             />

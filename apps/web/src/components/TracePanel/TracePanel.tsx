@@ -182,13 +182,18 @@ function TraceEventItem({ event }: { event: TraceEvent }) {
           {event.input !== undefined && (
             <>
               <h4 className={styles.detailHeading}>{cs.trace.input}</h4>
-              <pre className={styles.json}>{JSON.stringify(event.input, null, 2)}</pre>
+              {/* Scrollable, so it must be reachable by keyboard (WCAG 2.1.1). */}
+              <pre className={styles.json} tabIndex={0}>
+                {JSON.stringify(event.input, null, 2)}
+              </pre>
             </>
           )}
           {event.output !== undefined && (
             <>
               <h4 className={styles.detailHeading}>{cs.trace.output}</h4>
-              <pre className={styles.json}>{JSON.stringify(event.output, null, 2)}</pre>
+              <pre className={styles.json} tabIndex={0}>
+                {JSON.stringify(event.output, null, 2)}
+              </pre>
             </>
           )}
         </details>

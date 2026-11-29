@@ -1,3 +1,5 @@
+// First: zod without eval before anything here parses (see zod-config.ts).
+import '../../zod-config.ts';
 import { createTraceLog } from '@trusted-ai-lab/llm-core';
 import { useMemo, useState, useSyncExternalStore, type DragEvent } from 'react';
 import machine from '../../components/Machine/machine.module.css';

@@ -86,7 +86,9 @@ describe('IntakePage', () => {
 
   it('the ladder explains why a simpler or a more complex pattern lost', () => {
     renderPage();
-    const why = screen.getByRole('button', { name: t.ladder.why(t.ladder.short['classic-ml']) });
+    const why = screen.getByRole('button', {
+      name: t.ladder.why(t.ladder.short['classic-ml'], t.ladder.states.excluded),
+    });
     const panel = document.getElementById(why.getAttribute('popovertarget')!);
     expect(panel?.textContent).toContain(getRule('pattern.exact-solution').rationale);
     // Software would work too, but no AI is simpler: needless, not excluded.

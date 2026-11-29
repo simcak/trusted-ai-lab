@@ -1,3 +1,5 @@
+// First: zod without eval before anything here parses (see zod-config.ts).
+import '../../zod-config.ts';
 import { createNerDetector, type AsyncDetector, type Mode } from '@trusted-ai-lab/pii-cz';
 import { useMemo, useState } from 'react';
 import { ProjectShell } from '../../components/ProjectShell/ProjectShell.tsx';
@@ -45,7 +47,12 @@ export default function PiiPage() {
     }
   };
 
-  const ner = { state: nerState, enabled: nerEnabled, analysing: analysed.pluginPending };
+  const ner = {
+    state: nerState,
+    enabled: nerEnabled,
+    analysing: analysed.pluginPending,
+    failed: analysed.pluginError,
+  };
   const nerHandlers = { onNerLoad: () => void loadNer(), onNerToggle: setNerEnabled };
 
   return (

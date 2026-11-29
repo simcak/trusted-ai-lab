@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { DOCS_URL, LICENSE_URL, REPO_URL } from '../../config.ts';
 import { cs } from '../../i18n/cs.ts';
@@ -11,6 +11,7 @@ import styles from './Layout.module.css';
 
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  useFocusOnNavigation(pathname);
   return (
     <div className={styles.shell}>
       <a className={styles.skipLink} href="#main" onClick={focusMain}>
@@ -57,6 +58,21 @@ export function Layout({ children }: { children: ReactNode }) {
       </footer>
     </div>
   );
+}
+
+/**
+ * A new page starts at the top with focus on <main>, so keyboard and screen-reader users land on
+ * the new content instead of the link they left (a SPA does not do this by itself). Not on the
+ * first load, and not when only search params change (the page stays mounted).
+ */
+function useFocusOnNavigation(pathname: string) {
+  const previous = useRef(pathname);
+  useEffect(() => {
+    if (previous.current === pathname) return;
+    previous.current = pathname;
+    window.scrollTo(0, 0);
+    document.getElementById('main')?.focus({ preventScroll: true });
+  }, [pathname]);
 }
 
 // With HashRouter, "#main" would be treated as a route — move focus manually instead.

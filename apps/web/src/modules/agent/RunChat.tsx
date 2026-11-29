@@ -16,12 +16,21 @@ interface Props {
   provenance: ReactNode;
 }
 
+/** Focus target after the approval dialog: the conversation the answer arrives in. */
+export const CHAT_ID = 'agent-chat';
+
 /** The conversation as the user sees it: question, answer (re-identified locally) and drafts. */
 export function RunChat({ state, question, persona, provenance }: Props) {
   const t = cs.agent.result;
   const live = state.kind === 'live';
   return (
-    <div className={styles.chat} data-testid="agent-result" aria-live="polite">
+    <div
+      id={CHAT_ID}
+      className={styles.chat}
+      data-testid="agent-result"
+      aria-live="polite"
+      tabIndex={-1}
+    >
       <div className={styles.chatHead}>
         {live ? (
           <p className={styles.provenance} data-kind="live">
@@ -93,7 +102,10 @@ export function RunChat({ state, question, persona, provenance }: Props) {
                   <dd>{draft.subject}</dd>
                 </div>
               </dl>
-              <pre className={styles.draftBody}>{draft.body}</pre>
+              {/* Scrollable, so it must be reachable by keyboard (WCAG 2.1.1). */}
+              <pre className={styles.draftBody} tabIndex={0}>
+                {draft.body}
+              </pre>
             </article>
           ))}
           <p className={styles.status} data-status={state.result.status} data-testid="agent-status">
